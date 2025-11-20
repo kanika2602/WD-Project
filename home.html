@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MRU Eat - Food Court</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body onload="loadUser()">
+
+    <header>
+        <div class="logo">MRU EAT</div>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <span id="user-display" style="color:var(--text-dim)"></span>
+            <div class="cart-icon" onclick="openCart()">
+                🛒
+                <div class="cart-count">0</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-bottom:20px; color:var(--primary)">Select a Stall</h2>
+
+        <div class="grid">
+            <div class="card" onclick="selectStall('redbrick')">
+                <div class="card-image redbrick-bg">🍝</div>
+                <div class="card-info">
+                    <div class="card-title">Redbrick</div>
+                    <div class="card-sub">Pasta, Pizza, Italian</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectStall('chaigaram')">
+                <div class="card-image chaigaram-bg">☕</div>
+                <div class="card-info">
+                    <div class="card-title">Chaigaram</div>
+                    <div class="card-sub">Chai, Snacks, Bun Maska</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectStall('crunchyburger')">
+                <div class="card-image crunchyburger-bg">🍔</div>
+                <div class="card-info">
+                    <div class="card-title">Crunchy Burger</div>
+                    <div class="card-sub">Burgers, Fries, Shakes</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectStall('nescafe')">
+                <div class="card-image nescafe-bg">🧋</div>
+                <div class="card-info">
+                    <div class="card-title">Nescafe (Dental)</div>
+                    <div class="card-sub">Coffee, Maggi, Sandwich</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectStall('bunkyard')">
+                <div class="card-image bunkyard-bg">🌯</div>
+                <div class="card-info">
+                    <div class="card-title">Bunkyard</div>
+                    <div class="card-sub">Rolls, Wraps, Shawarma</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectStall('whsmith')">
+                <div class="card-image whsmith-bg">🍿</div>
+                <div class="card-info">
+                    <div class="card-title">WH Smith</div>
+                    <div class="card-sub">Chips, Chocolates, Drinks</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCart()">&times;</span>
+            <h2 style="color:var(--primary); margin-bottom:15px;">Your Bill</h2>
+            <div id="cart-items"></div>
+            <div class="total-section">
+                <span>Total</span>
+                <span id="cart-total">₹0.00</span>
+            </div>
+            <button id="pay-btn" class="btn" style="width:100%; margin-top:20px;" onclick="proceedToPay()">Place Order</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 MRU Eat. Made with ❤️ for food lovers.</p>
+        <div class="social-icons">
+            <span>🍔</span>
+            <span>🍕</span>
+            <span>🥤</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MRU Eat - Payment</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body onload="loadPayment()">
+
+    <header>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <a href="menu.html" style="text-decoration:none; color:white; font-size:1.5rem;">&#8592;</a>
+            <div class="logo">MRU EAT</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-bottom:20px; color:var(--primary)">Payment Details</h2>
+
+        <div class="payment-form" style="background: var(--card-bg); padding: 30px; border-radius: 15px; box-shadow: var(--shadow);">
+            <form id="paymentForm">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Delivery Address</h3>
+                <input type="text" id="fullName" placeholder="Full Name" required>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+
+                <h3 style="color: var(--primary); margin: 30px 0 20px 0;">Payment Information</h3>
+                <input type="text" id="cardNumber" placeholder="Card Number" required>
+                <input type="text" id="expiry" placeholder="MM/YY" required>
+                <input type="text" id="cvv" placeholder="CVV" required>
+                <input type="text" id="cardName" placeholder="Name on Card" required>
+
+                <button type="submit" class="btn" style="width:100%; margin-top:30px;">Complete Payment</button>
+            </form>
+        </div>
+
+        <div id="order-summary" style="margin-top: 30px; background: var(--card-bg); padding: 20px; border-radius: 15px; box-shadow: var(--shadow);">
+            <h3 style="color: var(--primary); margin-bottom: 15px;">Order Summary</h3>
+            <div id="summary-items"></div>
+            <div class="total-section" style="margin-top: 20px;">
+                <span>Total</span>
+                <span id="summary-total">₹0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 MRU Eat. Made with ❤️ for food lovers.</p>
+        <div class="social-icons">
+            <span>🍔</span>
+            <span>🍕</span>
+            <span>🥤</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
